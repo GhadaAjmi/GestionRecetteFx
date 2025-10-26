@@ -2,16 +2,16 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.gestionrecettes.model.ghada;
+package com.mycompany.gestionrecettesfx.model.ghada;
 
 /**
  *
  * @author farah ajmi
  */
 
-import com.mycompany.gestionrecettes.model.eya.Ingredient;
-import com.mycompany.gestionrecettes.model.ghada.Exceptions.TypeMenuDupliqueException;
-import com.mycompany.gestionrecettes.model.ghada.Exceptions.TypeMenuManquantException;
+import com.mycompany.gestionrecettesfx.model.eya.Ingredient;
+import com.mycompany.gestionrecettesfx.model.ghada.Exceptions.TypeMenuDupliqueException;
+import com.mycompany.gestionrecettesfx.model.ghada.Exceptions.TypeMenuManquantException;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.stream.Collectors;

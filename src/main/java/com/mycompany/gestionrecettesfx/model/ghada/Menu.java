@@ -2,17 +2,17 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package com.mycompany.gestionrecettes.model.ghada;
+package com.mycompany.gestionrecettesfx.model.ghada;
 
 /**
  *
  * @author farah ajmi
  */
 
-import com.mycompany.gestionrecettes.model.eya.CategorieRecette;
-import com.mycompany.gestionrecettes.model.ghada.Exceptions.MenuIncompletException;
-import com.mycompany.gestionrecettes.model.ghada.Exceptions.RecetteDejaExistanteException;
-import com.mycompany.gestionrecettes.model.ghada.Exceptions.RecetteNonTrouveeException;
+import com.mycompany.gestionrecettesfx.model.eya.CategorieRecette;
+import com.mycompany.gestionrecettesfx.model.ghada.Exceptions.MenuIncompletException;
+import com.mycompany.gestionrecettesfx.model.ghada.Exceptions.RecetteDejaExistanteException;
+import com.mycompany.gestionrecettesfx.model.ghada.Exceptions.RecetteNonTrouveeException;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
