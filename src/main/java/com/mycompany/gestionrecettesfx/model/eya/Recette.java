@@ -114,8 +114,21 @@ public void afficherCommentaires() {
    public int calculerTempsAvecChronometreur(ChronometreurEtape chronometreur) {
     return chronometreur.calculerTempsTotal(this.etapes);
 }
+   @Override
+    public String toString() {
+        return "Recette {" +
+                "id=" + id +
+                ", titre='" + titre + '\'' +
+                ", description='" + description + '\'' +
+                ", tempsPreparation=" + tempsPreparation +
+                ", nbPersonne=" + nbPersonne +
+                ", nbEtapes=" + etapes.size() +
+                ", nbIngredients=" + ingredients.size() +
+                ", nbCommentaires=" + commentaires.size() +
+                '}';
+    }
    
-   public int getTempsTotalEtapes() {
+  /* public int getTempsTotalEtapes() {
     ChronometreurEtape chronoSimple = (etapes) -> etapes.values().stream()
             .mapToInt(Etape::getDuree)
             .sum();
@@ -144,20 +157,8 @@ public void afficherCommentaires() {
           System.out.println("Correction appliquée : " +this.tempsPreparation+" minutes");
           
       }
-  }
+  }*/
 
     
-    @Override
-    public String toString() {
-        return "Recette {" +
-                "id=" + id +
-                ", titre='" + titre + '\'' +
-                ", description='" + description + '\'' +
-                ", tempsPreparation=" + tempsPreparation +
-                ", nbPersonne=" + nbPersonne +
-                ", nbEtapes=" + etapes.size() +
-                ", nbIngredients=" + ingredients.size() +
-                ", nbCommentaires=" + commentaires.size() +
-                '}';
-    }
+    
 }
