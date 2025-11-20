@@ -100,19 +100,8 @@ public final class ListeCourse {
         return ingredients.isEmpty();
     }
 
-    // -------------------- EQUALS, HASHCODE, TOSTRING --------------------
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        ListeCourse that = (ListeCourse) o;
-        return id == that.id;
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(id);
-    }
+    // -------------------- TOSTRING --------------------
+ 
 
     @Override
     public String toString() {
@@ -125,17 +114,18 @@ public final class ListeCourse {
     }
 
     // Méthode pour afficher le détail de la liste
-    public String afficherDetail() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("Liste: ").append(nom).append("\n");
-        sb.append("Date: ").append(dateCreation).append("\n");
-        sb.append("Ingrédients:\n");
-        
-        for (Map.Entry<Ingredient, Double> entry : ingredients.entrySet()) {
-            sb.append("- ").append(entry.getKey().getNom())
-              .append(": ").append(entry.getValue()).append("\n");
-        }
-        
-        return sb.toString();
+   public String afficherDetail() {
+    StringBuilder sb = new StringBuilder();
+    sb.append("Liste: ").append(nom).append("\n");
+    sb.append("Date: ").append(dateCreation).append("\n");
+    sb.append("Ingrédients:\n");
+    
+    for (Ingredient ingredient : ingredients.keySet()) {
+        Double quantite = ingredients.get(ingredient);
+        sb.append("- ").append(ingredient.getNom())
+          .append(": ").append(quantite).append("\n");
     }
+    
+    return sb.toString();
+}
 }

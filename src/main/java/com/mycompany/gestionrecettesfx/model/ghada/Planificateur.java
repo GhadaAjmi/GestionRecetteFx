@@ -14,7 +14,6 @@ import com.mycompany.gestionrecettesfx.model.ghada.Exceptions.TypeMenuDupliqueEx
 import com.mycompany.gestionrecettesfx.model.ghada.Exceptions.TypeMenuManquantException;
 import java.time.LocalDate;
 import java.util.*;
-import java.util.stream.Collectors;
 
 public final class Planificateur implements CalculateurIngredients{
     private int id;
@@ -82,24 +81,7 @@ public final class Planificateur implements CalculateurIngredients{
     // -------------------- EQUALS, HASHCODE, TOSTRING --------------------
 
    
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        final Planificateur other = (Planificateur) obj;
-        return this.id == other.id;
-    }
-     @Override
-    public int hashCode() {
-            return Objects.hash(id);
-    }
+   
 
     @Override
     public String toString() {
@@ -200,13 +182,7 @@ public RepasPlanifie getRepas(LocalDate date, TypeMenu type) {
         
         return liste;
     }
-// Récupérer tous les repas d'un type spécifique avec Stream
-    public List<RepasPlanifie> getRepasParType(TypeMenu type) {
-        return repas.values().stream()                           
-            .map(repasDuJour -> repasDuJour.get(type))           
-            .filter(Objects::nonNull)                            
-            .collect(Collectors.toList());                       
-    }
+
 
 
       // -------------------- Classe Anonyme (Comparator) --------------------
@@ -228,16 +204,15 @@ public RepasPlanifie getRepas(LocalDate date, TypeMenu type) {
 }
 
    // -------------------- INTERFACE IMPLEMENTATION --------------------
+    @Override
     public Map<Ingredient, Double> getIngredientsEtQuantites() {
         Map<Ingredient, Double> totalIngredients = new HashMap<>();
 
         // Parcourir tous les repas planifiés
         for (HashMap<TypeMenu, RepasPlanifie> repasDuJour : repas.values()) {
             for (RepasPlanifie rp : repasDuJour.values()) {
-                // Utiliser la méthode de RepasPlanifie qui implémente déjà l'interface
                 Map<Ingredient, Double> ingredientsRepas = rp.getIngredientsEtQuantites();
                 
-                // Fusionner dans le total
                 for (Ingredient ing : ingredientsRepas.keySet()) {
                     double quantite = ingredientsRepas.get(ing);
                     totalIngredients.merge(ing, quantite, Double::sum);
@@ -261,3 +236,11 @@ public RepasPlanifie getRepas(LocalDate date, TypeMenu type) {
 
 
 }
+/*
+// Récupérer tous les repas d'un type spécifique avec Stream
+    public List<RepasPlanifie> getRepasParType(TypeMenu type) {
+        return repas.values().stream()                           
+            .map(repasDuJour -> repasDuJour.get(type))           
+            .filter(Objects::nonNull)                            
+            .collect(Collectors.toList());                       
+    }*/
